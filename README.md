@@ -7,11 +7,11 @@
 
 [**Download 0.99Full Public Beta (.zip)**](./downloads/Daxter-60FPS-0.99Full-Public-Beta.zip?raw=1) · [Text guide](./INSTALL.txt) · [Checksums](./SHA256SUMS)
 
-This unofficial plugin adds intermediate frames to smooth out camera movement and animation. Full keeps V-Sync and shadows enabled and leaves the game image unchanged.
+This unofficial plugin adds intermediate frames to smooth out camera movement and animation. Keeps V-Sync and shadows enabled and leaves the game image unchanged.
 
 **Recommended minimum for Full — 403 MHz CPU (overclocked)**
 
-The test PSP-3004 struggled in busy areas at 333 MHz. The game felt smoother at 403 MHz, and higher settings generally gave steadier frame rates. Results vary. A steady 60 FPS is never guaranteed.
+The test PSP 3000 struggled in busy areas at 333 MHz. The game felt smoother at 403 MHz, and higher settings generally gave steadier frame rates. Results vary. A steady 60 FPS is never guaranteed.
 
 The plugin leaves the [ARK-5 CPU Clock in Game setting](https://github.com/PSP-Arkfive/ARK-5/wiki/Custom-Firmware-Settings#cpu-clock-in-game) unchanged. Overclocking above 333 MHz can cause glitches or crashes and drain the battery faster. If your PSP becomes unstable, return to its previous stable setting.
 
