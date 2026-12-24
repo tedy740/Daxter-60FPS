@@ -1,17 +1,17 @@
 # Daxter 60 FPS
 
-**0.99Full Public Beta** · PSP (All Models) · ARK-5 · Daxter Europe `UCES00044` v1.00
+**0.99Full Public Beta** · PSP-3004 · ARK-5 · Daxter Europe `UCES00044` v1.00
 
 > [!WARNING]
-> **Highly experimental.** Physics, animations and scripted events may behave incorrectly. You may see frame drops, slowdowns, visual glitches or crashes. **Back up your saves and test on a spare slot.**
+> **Highly experimental.** Physics, animations and scripted events may behave incorrectly. You may see frame drops, slowdowns, visual glitches or crashes. The game can autosave. **Back up your saves and test on a spare slot.**
 
 [**Download 0.99Full Public Beta (.zip)**](./downloads/Daxter-60FPS-0.99Full-Public-Beta.zip?raw=1) · [Text guide](./INSTALL.txt) · [Checksums](./SHA256SUMS)
 
-This unofficial plugin adds intermediate frames to smooth out camera movement and animation. Keeps V-Sync and shadows enabled and leaves the game image unchanged.
+This unofficial plugin adds intermediate frames to smooth out camera movement and animation. Full keeps V-Sync and shadows enabled and leaves the game image unchanged.
 
-**Recommended minimum for 60FPS — 403 MHz CPU (overclocked)**
+**Recommended minimum for Full — 403 MHz CPU (overclocked)**
 
-The test PSP 3000 struggled in busy areas at 333 MHz. The game felt smoother at 403 MHz, and higher settings generally gave steadier frame rates. Results vary. A steady 60 FPS is never guaranteed.
+The test PSP-3004 struggled in busy areas at 333 MHz. The game felt smoother at 403 MHz, and higher settings generally gave steadier frame rates. Results vary. A steady 60 FPS is never guaranteed.
 
 The plugin leaves the [ARK-5 CPU Clock in Game setting](https://github.com/PSP-Arkfive/ARK-5/wiki/Custom-Firmware-Settings#cpu-clock-in-game) unchanged. Overclocking above 333 MHz can cause glitches or crashes and drain the battery faster. If your PSP becomes unstable, return to its previous stable setting.
 
@@ -50,9 +50,10 @@ Wait for saving to finish and close Daxter. Change `on` to `off` on the Daxter60
 <details>
 <summary>Nothing changed?</summary>
 
-- Check the game ID and version above.
+- Check the game ID and version above. PSP-1000 is unsupported.
 - Use the default game memory setting (24 MiB). Extra memory prevents activation.
 - Check for a second `.txt` extension. A per-game plugin can show **None** in the [ARK-5 plugin manager](https://github.com/PSP-Arkfive/ARK-5/wiki/Plugin-Management#configuring-plugins-xmb).
+- This build ignores `ACTIVE.TXT` and writes no logs or status files.
 
 </details>
 

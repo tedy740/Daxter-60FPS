@@ -1,5 +1,5 @@
 DAXTER 60 FPS
-0.99vFull Public Beta
+0.99Full Public Beta
 
 WARNING - HIGHLY EXPERIMENTAL
 Physics, animations and scripted events may behave incorrectly.
@@ -8,7 +8,7 @@ Frame drops, slowdowns, visual glitches and crashes are possible.
 and use a spare save slot for testing.
 
 REQUIREMENTS
-PSP (1000, 2000, 3000, GO, STREET) with ARK-5 and your own copy of Daxter Europe
+PSP-3004 with ARK-5 and your own copy of Daxter Europe
 (UCES00044, version 1.00). Keep the default game memory setting.
 
 CPU CLOCK
