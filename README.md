@@ -15,7 +15,7 @@ The test PSP 3000 struggled in busy areas at 333 MHz. The game felt smoother at 
 
 The plugin leaves the [ARK-5 CPU Clock in Game setting](https://github.com/PSP-Arkfive/ARK-5/wiki/Custom-Firmware-Settings#cpu-clock-in-game) unchanged. Overclocking above 333 MHz can cause glitches or crashes and drain the battery faster. If your PSP becomes unstable, return to its previous stable setting.
 
-**Hardware testing** · Tested on a PSP-3000.
+**Hardware testing** · Tested on a PSP-3000 with 403Mhz and 433Mhz.
 PSP-1000, PSP-2000, PSP Go and PSP Street are untested on hardware.
 
 ## Install in 3 steps
