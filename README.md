@@ -3,7 +3,7 @@
 **0.99Full Public Beta** · PSP (All Models) · ARK-5 · Daxter Europe `UCES00044` v1.00
 
 > [!WARNING]
-> **Highly experimental.** Physics, animations and scripted events may behave incorrectly. You may see frame drops, slowdowns, visual glitches or crashes. The game can autosave. **Back up your saves and test on a spare slot.**
+> **Highly experimental.** Physics, animations and scripted events may behave incorrectly. You may see frame drops, slowdowns, visual glitches or crashes. **Back up your saves and test on a spare slot.**
 
 [**Download 0.99Full Public Beta (.zip)**](./downloads/Daxter-60FPS-0.99Full-Public-Beta.zip?raw=1) · [Text guide](./INSTALL.txt) · [Checksums](./SHA256SUMS)
 
