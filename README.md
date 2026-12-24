@@ -9,7 +9,7 @@
 
 This unofficial plugin adds intermediate frames to smooth out camera movement and animation. Keeps V-Sync and shadows enabled and leaves the game image unchanged.
 
-**Recommended minimum for Full — 403 MHz CPU (overclocked)**
+**Recommended minimum for 60FPS — 403 MHz CPU (overclocked)**
 
 The test PSP 3000 struggled in busy areas at 333 MHz. The game felt smoother at 403 MHz, and higher settings generally gave steadier frame rates. Results vary. A steady 60 FPS is never guaranteed.
 
