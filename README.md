@@ -1,6 +1,6 @@
 # Daxter 60 FPS
 
-**0.99Full Public Beta** · PSP (All Models) · ARK-5 · Daxter Europe `UCES00044` v1.00
+**Public Beta** · PSP (All Models) · ARK-5 · Daxter Europe `UCES00044` v1.00
 
 > [!WARNING]
 > **Highly experimental.** Physics, animations and scripted events may behave incorrectly. You may see frame drops, slowdowns, visual glitches or crashes. **Back up your saves and test on a spare slot.**
@@ -15,11 +15,12 @@ The test PSP 3000 struggled in busy areas at 333 MHz. The game felt smoother at 
 
 The plugin leaves the [ARK-5 CPU Clock in Game setting](https://github.com/PSP-Arkfive/ARK-5/wiki/Custom-Firmware-Settings#cpu-clock-in-game) unchanged. Overclocking above 333 MHz can cause glitches or crashes and drain the battery faster. If your PSP becomes unstable, return to its previous stable setting.
 
-**Hardware testing** · Full was tested on a PSP-3000. PSP-1000, PSP-2000, PSP Go and PSP Street are untested on hardware. The new universal build has been checked in PPSSPP only.
+**Hardware testing** · Tested on a PSP-3000.
+PSP-1000, PSP-2000, PSP Go and PSP Street are untested on hardware.
 
 ## Install in 3 steps
 
-You need your own copy of Daxter. Close the game, connect via USB and unzip the download on your computer. Back up `PSP/SAVEDATA` and any existing `SEPLUGINS` folder. Disable other Daxter FPS patches.
+You need your own copy of Daxter. Close the game, connect via USB and unzip the download on your computer. Back up `PSP/SAVEDATA` and any existing `SEPLUGINS` folder. Disable other Daxter FPS patches. (if exists, but i guess we are the first one)
 
 1. **Copy.** On the Memory Stick or PSP Go internal storage, find or create `SEPLUGINS` next to `PSP`. Copy the extracted `Daxter60` folder into `SEPLUGINS`. Upgrading? Replace only `Daxter60.prx`.
 2. **Enable.** Open or create `SEPLUGINS/PLUGINS.TXT` as plain text. Add this line once. Replace any previous Daxter60 line and keep all other entries.
