@@ -1,0 +1,53 @@
+DAXTER 60 FPS
+0.99Full Public Beta
+
+WARNING - HIGHLY EXPERIMENTAL
+Physics, animations and scripted events may behave incorrectly.
+Frame drops, slowdowns, visual glitches and crashes are possible.
+60 FPS is a target. The game can autosave. Back up your saves first
+and use a spare save slot for testing.
+
+REQUIREMENTS
+PSP-3004 with ARK-5 and your own copy of Daxter Europe
+(UCES00044, version 1.00). Keep the default game memory setting.
+
+CPU CLOCK
+Recommended minimum for Full - 403 MHz CPU (overclocked)
+The test PSP-3004 struggled in busy areas at 333 MHz. The game felt
+smoother at 403 MHz. Higher settings generally gave steadier frame rates.
+Frame rates can still fall below 60 FPS.
+
+The plugin leaves ARK-5's CPU Clock in Game setting unchanged.
+Overclocking above 333 MHz may cause glitches, crashes and shorter
+battery life. If unstable, return to your previous stable setting.
+
+BEFORE YOU START
+Close Daxter. Connect your PSP by USB. Unzip the download on your computer.
+Back up PSP/SAVEDATA and any existing SEPLUGINS folder to your computer.
+Disable other Daxter FPS patches.
+
+1. COPY
+   On the Memory Stick, find or create SEPLUGINS next to the PSP folder.
+   Copy the extracted Daxter60 folder into SEPLUGINS.
+   The final path should be SEPLUGINS/Daxter60/Daxter60.prx.
+   If upgrading, replace only Daxter60.prx.
+
+2. ENABLE
+   Open or create SEPLUGINS/PLUGINS.TXT as a plain text file.
+   Add the following line once. If you already have a Daxter60 line,
+   replace it. Keep all other lines.
+
+UCES00044, ms0:/SEPLUGINS/Daxter60/Daxter60.prx, on
+
+3. PLAY
+   Save the file, safely eject the Memory Stick and exit USB mode.
+   Launch Daxter normally. Try turning the camera with L or R.
+
+TO DISABLE
+Wait until saving finishes. Close Daxter. Change the final on to off
+on the Daxter60 line in SEPLUGINS/PLUGINS.TXT. Save the file and
+restart the game. To uninstall, remove that line and Daxter60.prx.
+
+CONTRIBUTORS
+Project maintainer - project direction and testing on a physical PSP-3004.
+ChatGPT - AI assistance with engine analysis, programming and test design.

@@ -1,0 +1,13 @@
+# Only the public release files belong in this repository.
+*
+!/.gitignore
+!/README.md
+!/INSTALL.txt
+!/SHA256SUMS
+!/Daxter60/
+!/Daxter60/Daxter60.prx
+!/downloads/
+!/downloads/Daxter-60FPS-0.99Full-Public-Beta.zip
+!/.github/
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/bug_report.md
