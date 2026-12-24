@@ -50,10 +50,9 @@ Wait for saving to finish and close Daxter. Change `on` to `off` on the Daxter60
 <details>
 <summary>Nothing changed?</summary>
 
-- Check the game ID and version above. PSP-1000 is unsupported.
+- Check the game ID and version above.
 - Use the default game memory setting (24 MiB). Extra memory prevents activation.
 - Check for a second `.txt` extension. A per-game plugin can show **None** in the [ARK-5 plugin manager](https://github.com/PSP-Arkfive/ARK-5/wiki/Plugin-Management#configuring-plugins-xmb).
-- This build ignores `ACTIVE.TXT` and writes no logs or status files.
 
 </details>
 
