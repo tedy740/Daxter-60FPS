@@ -1,6 +1,6 @@
 # Daxter 60 FPS
 
-**0.99Full Public Beta** · PSP-3004 · ARK-5 · Daxter Europe `UCES00044` v1.00
+**0.99Full Public Beta** · PSP (All Models) · ARK-5 · Daxter Europe `UCES00044` v1.00
 
 > [!WARNING]
 > **Highly experimental.** Physics, animations and scripted events may behave incorrectly. You may see frame drops, slowdowns, visual glitches or crashes. The game can autosave. **Back up your saves and test on a spare slot.**
