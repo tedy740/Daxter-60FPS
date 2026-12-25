@@ -26,17 +26,16 @@ static int matches(const char *s, const char *expected)
     return *s == *expected;
 }
 
-static int parameter_matches(const char *key, const char *expected)
+static int read_parameter(const char *key, char value[32])
 {
-    // Reserve the final byte in case the field lacks a terminator.
-    char value[32] = {0};
-    u32 size = sizeof(value) - 1;
-
-    return sctrlGetInitPARAM(key, 0, &size, value) == 0 &&
-           size > 0 && size < sizeof(value) && matches(value, expected);
+    u32 size = 31;
+    if (sctrlGetInitPARAM(key, 0, &size, value) != 0 || !size || size > 31)
+        return 0;
+    value[size] = '\0';
+    return 1;
 }
 
-static int supported(void)
+static Region detect_region(void)
 {
     // Kernel board IDs cover several revisions of the PSP-3000.
     switch (sceKernelGetModel()) {
@@ -50,21 +49,32 @@ static int supported(void)
     case 10:  // 11g, Street
         break;
     default:
-        return 0;
+        return REGION_UNKNOWN;
     }
 
-    if (!parameter_matches("DISC_ID", "UCES00044") ||
-        !parameter_matches("DISC_VERSION", "1.00"))
-        return 0;
+    char disc[32] = {0}, version[32] = {0};
+    Region region;
+    if (!read_parameter("DISC_ID", disc))
+        return REGION_UNKNOWN;
+    if (matches(disc, "UCES00044"))
+        region = REGION_EU;
+    else if (matches(disc, "UCUS98618"))
+        region = REGION_US;
+    else
+        return REGION_UNKNOWN;
+    if (!read_parameter("DISC_VERSION", version) || !matches(version, "1.00"))
+        return REGION_UNKNOWN;
 
     // Accept either alias of the standard 24 MiB game partition.
     PspSysmemPartitionInfo info = {.size = sizeof(info)};
-    return sceKernelQueryMemoryPartitionInfo(GAME_PARTITION, &info) == 0 &&
-           (info.startaddr == 0x08800000u || info.startaddr == 0x88800000u) &&
-           info.memsize == GAME_MEMORY;
+    if (sceKernelQueryMemoryPartitionInfo(GAME_PARTITION, &info) != 0 ||
+        (info.startaddr != 0x08800000u && info.startaddr != 0x88800000u) ||
+        info.memsize != GAME_MEMORY)
+        return REGION_UNKNOWN;
+    return region;
 }
 
-static void install(SceModule *game)
+static void install(SceModule *game, Region region)
 {
     int id = sceKernelAllocPartitionMemory(GAME_PARTITION, MODULE, PSP_SMEM_Addr,
                                           ARENA_SIZE, (void *)ARENA_ADDRESS);
@@ -76,7 +86,7 @@ static void install(SceModule *game)
 
     // A failed rollback may leave a live branch into the arena.
     if (arena != (volatile uint32_t *)ARENA_ADDRESS ||
-        install_patch(text, game->text_addr, game->text_size, arena) == 0)
+        install_patch(text, game->text_addr, game->text_size, arena, region) == 0)
         sceKernelFreePartitionMemory(id);
 }
 
@@ -87,8 +97,9 @@ static int on_start(SceModule *game)
         return result;
 
     handled = 1;
-    if (supported())
-        install(game);
+    Region region = detect_region();
+    if (region != REGION_UNKNOWN)
+        install(game, region);
     return result;
 }
 
