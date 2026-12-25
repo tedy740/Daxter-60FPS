@@ -1,5 +1,5 @@
 DAXTER 60 FPS
-0.99vFull Public Beta
+0.99Full Public Beta
 
 WARNING - HIGHLY EXPERIMENTAL
 Physics, animations and scripted events may behave incorrectly.
@@ -8,8 +8,9 @@ Frame drops, slowdowns, visual glitches and crashes are possible.
 and use a spare save slot for testing.
 
 REQUIREMENTS
-PSP (1000, 2000, 3000, GO, STREET) with ARK-5 and your own copy of Daxter Europe
-(UCES00044, version 1.00). Keep the default game memory setting.
+PSP (1000, 2000, 3000, GO, STREET) with ARK-5 and your own copy of Daxter v1.00.
+Europe uses UCES00044. USA uses UCUS98618. Both use the same PRX.
+Keep the default game memory setting.
 
 CPU CLOCK
 Recommended minimum for Full - 403 MHz CPU (overclocked)
@@ -31,18 +32,19 @@ Disable other Daxter FPS patches.
    SEPLUGINS next to the PSP folder. Keep both files on the same drive.
    Copy the extracted Daxter60 folder into SEPLUGINS.
    The final path should be SEPLUGINS/Daxter60/Daxter60.prx.
-   If upgrading, replace only Daxter60.prx.
 
 2. ENABLE
    Open or create SEPLUGINS/PLUGINS.TXT as a plain text file.
-   Choose ONE line below for your storage.
+   Choose ONE line below for your region and storage.
    Replace any previous Daxter60 line. Keep all other lines.
 
 Memory Stick
 UCES00044, ms0:/SEPLUGINS/Daxter60/Daxter60.prx, on
+UCUS98618, ms0:/SEPLUGINS/Daxter60/Daxter60.prx, on
 
 PSP Go internal storage only
 UCES00044, ef0:/SEPLUGINS/Daxter60/Daxter60.prx, on
+UCUS98618, ef0:/SEPLUGINS/Daxter60/Daxter60.prx, on
 
 3. PLAY
    Save the file, safely eject the PSP and exit USB mode.

@@ -1,6 +1,6 @@
 PYTHON ?= python3
 ZIG ?= zig
-export ZIG GAME
+export ZIG GAME GAME_US
 ifdef PSPDEV
 export PATH := $(PSPDEV)/bin:$(PATH)
 endif
