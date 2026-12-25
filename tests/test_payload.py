@@ -9,6 +9,37 @@ from zlib import crc32
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import payload
+import usa
+
+
+class RegionMapping(unittest.TestCase):
+    def test_code_ranges(self):
+        self.assertEqual(len(usa.US_REGIONS), 33)
+        for (eu, size, _), (us, length, _) in zip(payload.REGIONS, usa.US_REGIONS):
+            self.assertEqual(size, length)
+            self.assertEqual(usa.address(eu), us)
+            self.assertEqual(usa.address(eu + size - 4), us + size - 4)
+        with self.assertRaises(ValueError):
+            usa.address(0x08804000)
+
+    def test_calls(self):
+        for opcode in (2, 3):
+            call = opcode << 26
+            for eu, us in ((0x08807C6C, 0x08807C6C), (0x0887B748, 0x0887B70C),
+                           (0x08A1DA14, 0x08A1DB90), (0x08B32974, 0x08B3272C),
+                           (0x09FF0000, 0x09FF0000)):
+                self.assertEqual(usa.jump(call | (eu >> 2)), call | (us >> 2))
+        with self.assertRaises(ValueError):
+            usa.jump((3 << 26) | (0x08804000 >> 2))
+
+    def test_mismatched_inputs(self):
+        with self.assertRaises(ValueError):
+            usa.relocate(bytearray(payload.SIZE))
+        with self.assertRaises(ValueError):
+            usa.low(0x24020004, 0x08B40000, 0x08B40008)
+        for eu, us in (("eu.bin", None), (None, "us.bin")):
+            with self.assertRaises(ValueError):
+                payload.build(None, None, eu, us)
 
 
 class PatchFormat(unittest.TestCase):

@@ -10,6 +10,7 @@ static SceModule game = {"dax", GAME_TEXT, 0x3ee900};
 static SceModule other = {"daxter", GAME_TEXT, 0x3ee900};
 static SceModule *expected_module;
 static const char *scenario;
+static Region expected_region;
 static int model, previous_result, dispatched, chained;
 static int models, params, queries, allocs, heads, installs, frees;
 enum { BLOCK_ID = 71 };
@@ -49,17 +50,18 @@ int sctrlGetInitPARAM(const char *key, u16 *type, u32 *size, void *buffer)
     if (scenario_is(id ? "missing_id" : "missing_version"))
         return -1;
 
-    const char *value = id ? "UCES00044" : "1.00";
+    const char *disc = expected_region == REGION_US ? "UCUS98618" : "UCES00044";
+    const char *value = id ? disc : "1.00";
     if (id && scenario_is("wrong_id"))
-        value = "UCUS98618";
+        value = "UCUS98654";
     if (!id && scenario_is("wrong_version"))
         value = "1.01";
     if (id && scenario_is("id_suffix"))
-        value = "UCES00044X";
+        value = expected_region == REGION_US ? "UCUS98618X" : "UCES00044X";
     if (!id && scenario_is("version_suffix"))
         value = "1.000";
 
-    size_t count = strlen(value) + 1;
+    size_t count = strlen(value) + !scenario_is("unterminated");
     assert(count <= *size);
     memcpy(buffer, value, count);
     *size = (u32)count;
@@ -102,8 +104,9 @@ void *sceKernelGetBlockHeadAddr(SceUID id)
 }
 
 int install_patch(volatile uint32_t *text, uint32_t pc, uint32_t size,
-                  volatile uint32_t *arena)
+                  volatile uint32_t *arena, Region region)
 {
+    assert(region == expected_region);
     assert(heads == 1 && ++installs == 1 && !frees);
     assert((uintptr_t)text == game.text_addr && pc == game.text_addr);
     assert(size == game.text_size && (uintptr_t)arena == 0x09ff0000);
@@ -132,9 +135,12 @@ static void invoke(SceModule *module, int result)
 
 int main(int argc, char **argv)
 {
-    assert(argc == 8);
+    assert(argc == 9);
     scenario = argv[1];
     model = atoi(argv[2]);
+    expected_region = !strcmp(argv[8], "US") ? REGION_US : REGION_EU;
+    if (expected_region == REGION_US)
+        game.text_size = 0x3ee700;
     assert(!strcmp(module_name, "Daxter60Full"));
     assert(module_start(0, NULL) == 0 && handler);
 

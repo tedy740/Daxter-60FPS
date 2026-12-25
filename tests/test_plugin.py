@@ -40,14 +40,15 @@ class Launcher(unittest.TestCase):
 
     def check(self, name, models=RETAIL_MODELS, *, params=2, queries=1, allocs=1,
               installs=1, frees=0):
-        for model in models:
-            # Fresh process per case resets the one-shot module handler.
-            with self.subTest(scenario=name, model=model):
-                args = (name, model, params, queries, allocs, installs, frees)
-                subprocess.run([self.binary, *map(str, args)], check=True)
+        for region in ("EU", "US"):
+            for model in models:
+                # Fresh process per case resets the one-shot module handler.
+                with self.subTest(scenario=name, model=model, region=region):
+                    args = (name, model, params, queries, allocs, installs, frees, region)
+                    subprocess.run([self.binary, *map(str, args)], check=True)
 
     def test_handler_chain(self):
-        for scenario in ("valid", "alias", "no_handler"):
+        for scenario in ("valid", "alias", "no_handler", "unterminated"):
             self.check(scenario)
 
     def test_unknown_models(self):
@@ -80,13 +81,16 @@ class Installer(unittest.TestCase):
     def test_packed_payload(self):
         # Substitute checksums for synthetic text in a private copy only.
         header = (BUILD / "payload-v.h").read_text()
-        header, count = re.subn(r"static\s+const\s+Range\s+ranges\b",
-                                "static Range ranges", header)
-        self.assertEqual(count, 1)
+        header, count = re.subn(r"static\s+const\s+Range\s+(ranges(?:_us)?)\b",
+                                r"static Range \1", header)
+        self.assertEqual(count, 2)
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work)
             (folder / "payload-v.h").write_text(header)
-            subprocess.run([compile_test("loader", folder)], check=True)
+            binary = compile_test("loader", folder)
+            for region in ("EU", "US"):
+                with self.subTest(region=region):
+                    subprocess.run([binary, region], check=True)
 
 
 if __name__ == "__main__":

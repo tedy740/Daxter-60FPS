@@ -4,9 +4,13 @@
 
 #include "../src/loader.c"
 
-#define WORDS ((REQUIRED_TEXT_END - GAME_TEXT) / 4)
+#define WORDS ((TEXT_END_EU - GAME_TEXT) / 4)
 
 static uint32_t original[WORDS], text[WORDS], patched[WORDS];
+static Region region;
+static Range *guards;
+static const Edit *edits;
+static uint32_t text_size;
 static uint32_t block[ARENA_SIZE / 4 + 2];
 static uint32_t *const arena = block + 1;
 static int damage_arena, damage_text;
@@ -33,10 +37,10 @@ void sceKernelIcacheInvalidateRange(void *base, unsigned size)
             arena[9] ^= 1;
     } else {
         if (damage_text) {
-            text[(ranges[0].pc - GAME_TEXT) / 4] ^= 1;
+            text[(guards[0].pc - GAME_TEXT) / 4] ^= 1;
             damage_text = 0;
         }
-        const Range *range = &ranges[text_flushes++ % COUNT(ranges)];
+        const Range *range = &guards[text_flushes++ % COUNT(ranges)];
         assert((uintptr_t)base == (range->pc & ~63u));
         assert((uintptr_t)base + size == ((range->pc + range->size + 63u) & ~63u));
     }
@@ -50,18 +54,18 @@ static void prepare_text(void)
     memcpy(patched, original, sizeof(patched));
 
     for (unsigned i = 0; i < COUNT(delta); ++i) {
-        uint32_t offset = delta[i].pc - GAME_TEXT;
-        assert(offset % 4 == 0 && offset < sizeof(patched));
-        patched[offset / 4] ^= delta[i].mask;
+        uint32_t offset = edits[i].pc - GAME_TEXT;
+        assert(offset % 4 == 0 && offset < text_size);
+        patched[offset / 4] ^= edits[i].mask;
     }
 
     // Only the temporary test header has writable checksums. For a fixed
     // length, the CRC change from the same XOR edits is independent of input.
     for (unsigned i = 0; i < COUNT(ranges); ++i) {
-        Range *range = &ranges[i];
+        Range *range = &guards[i];
         uint32_t offset = range->pc - GAME_TEXT;
-        assert(offset % 4 == 0 && offset < sizeof(text));
-        assert(range->size && range->size <= sizeof(text) - offset);
+        assert(offset % 4 == 0 && offset < text_size);
+        assert(range->size && range->size <= text_size - offset);
         uint32_t before = crc32(original + offset / 4, range->size);
         uint32_t after = crc32(patched + offset / 4, range->size);
         assert((before ^ after) == (range->before ^ range->after));
@@ -72,18 +76,22 @@ static void prepare_text(void)
 
 static int attempt(void)
 {
-    return install_patch(text, GAME_TEXT, sizeof(text), arena);
+    return install_patch(text, GAME_TEXT, text_size, arena, region);
 }
 
 static void reject_invalid_input(void)
 {
-    assert(!install_patch(NULL, GAME_TEXT, sizeof(text), arena));
-    assert(!install_patch(text, GAME_TEXT, sizeof(text), NULL));
-    assert(!install_patch(text, GAME_TEXT + 4, sizeof(text), arena));
-    assert(!install_patch(text, GAME_TEXT, sizeof(text) - 1, arena));
-    assert(!install_patch(text, GAME_TEXT, ARENA_ADDRESS - GAME_TEXT + 1, arena));
+    Region other = region == REGION_US ? REGION_EU : REGION_US;
+    assert(!install_patch(text, GAME_TEXT, sizeof(text), arena, other));
+    assert(!install_patch(text, GAME_TEXT, sizeof(text), arena, REGION_UNKNOWN));
+    assert(!install_patch(text, GAME_TEXT, sizeof(text), arena, (Region)99));
+    assert(!install_patch(NULL, GAME_TEXT, text_size, arena, region));
+    assert(!install_patch(text, GAME_TEXT, text_size, NULL, region));
+    assert(!install_patch(text, GAME_TEXT + 4, text_size, arena, region));
+    assert(!install_patch(text, GAME_TEXT, text_size - 1, arena, region));
+    assert(!install_patch(text, GAME_TEXT, ARENA_ADDRESS - GAME_TEXT + 1, arena, region));
     for (unsigned i = 0; i < COUNT(ranges); ++i) {
-        unsigned index = (ranges[i].pc - GAME_TEXT) / 4;
+        unsigned index = (guards[i].pc - GAME_TEXT) / 4;
         text[index] ^= 1;
         assert(!attempt());
         text[index] ^= 1;
@@ -102,9 +110,9 @@ static void check_rollback(void)
     assert(!memcmp(text, original, sizeof(text)));
 
     // Force the verification after installation to fail.
-    ranges[0].after ^= 1;
+    guards[0].after ^= 1;
     assert(!attempt());
-    ranges[0].after ^= 1;
+    guards[0].after ^= 1;
     assert(!memcmp(text, original, sizeof(text)));
     assert(text_flushes == 2 * COUNT(ranges));
 
@@ -113,7 +121,7 @@ static void check_rollback(void)
     damage_text = 1;
     assert(attempt() == -1);
     assert(text_flushes == 4 * COUNT(ranges));
-    text[(ranges[0].pc - GAME_TEXT) / 4] ^= 1;
+    text[(guards[0].pc - GAME_TEXT) / 4] ^= 1;
     assert(!memcmp(text, original, sizeof(text)));
 }
 
@@ -127,8 +135,18 @@ static void check_success(void)
     assert(block[0] == 0xa5a5a5a5u && block[COUNT(block) - 1] == 0xa5a5a5a5u);
 }
 
-int main(void)
+int main(int argc, char **argv)
 {
+    assert(argc == 2 && (!strcmp(argv[1], "EU") || !strcmp(argv[1], "US")));
+    region = !strcmp(argv[1], "EU") ? REGION_EU : REGION_US;
+    guards = region == REGION_US ? ranges_us : ranges;
+    edits = region == REGION_US ? delta_us : delta;
+    text_size = (region == REGION_US ? TEXT_END_US : TEXT_END_EU) - GAME_TEXT;
+    assert(V_CRC != V_CRC_US);
+    for (unsigned i = 0; i < COUNT(arena_us); ++i) {
+        assert(arena_us[i].pc % 4 == 0 && arena_us[i].pc < ARENA_SIZE);
+        assert(!i || arena_us[i - 1].pc < arena_us[i].pc);
+    }
     memset(block, 0xa5, sizeof(block));
     prepare_text();
     reject_invalid_input();
